@@ -4,7 +4,7 @@
 
 Motherboard separates generic processing circuitry and low-level firmware from the front-panel user interface, making it easy to build new Eurorack modules without reinventing power, I/O, audio, MIDI, or persistence for every design.
 
----
+This is the third version, previous iterations can be found under the releases tab.
 
 ## The Idea
 
