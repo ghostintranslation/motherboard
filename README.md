@@ -15,8 +15,6 @@ By separating the **functional circuitry** from the **user interface circuitry**
 - **Hardware:** A single generic Motherboard handles power, audio, MIDI, multiplexing, and processing, connecting via standardized headers to any module-specific front panel (pots, jacks, buttons, and LEDs).
 - **Firmware:** Low-level hardware management is shared across all modules through the Motherboard SDK, leaving each module's firmware focused purely on its own behavior and DSP.
 
----
-
 ## Hardware Features
 
 - **MCU:** Raspberry Pi Pico 2 (RP2350)
@@ -26,8 +24,6 @@ By separating the **functional circuitry** from the **user interface circuitry**
 - **LEDs:** Addressable RGB LED output (WS2812B / NeoPixel chain)
 - **MIDI:** TRS Type A MIDI In and Out
 - **Power:** 10-pin Eurorack either-way (reverse-polarity safe) power header
-
----
 
 ## Repository Structure
 
@@ -40,16 +36,12 @@ motherboard/
 └── LICENSE                         # MIT License
 ```
 
----
-
 ## Documentation
 
 - **Firmware SDK & Setup:** [`firmware/Motherboard/README.md`](firmware/Motherboard/README.md) — features, requirements, installation, quick start, and RP2350 pinout.
 - **Developer Guide:** [`firmware/Motherboard/Motherboard_Developer_Guide.md`](firmware/Motherboard/Motherboard_Developer_Guide.md) — system architecture, full API reference, Faust integration, and external audio library support (`pico-audio`, etc.).
 - **Examples:** [`StarterModule.ino`](firmware/Motherboard/examples/StarterModule/StarterModule.ino) and [`PicoAudioModule.ino`](firmware/Motherboard/examples/PicoAudioModule/PicoAudioModule.ino).
 - **Hardware Reference:** [`One_1-0-0_schematic.png`](hardware/One_1-0-0_schematic.png) — reference front panel showing the dual 25-pin board-to-board headers connecting a UI board to the Motherboard.
-
----
 
 ## About
 
@@ -64,8 +56,6 @@ Follow my music and hardware projects:
 Support my work:
 - Ko-fi: https://ko-fi.com/ghostintranslation
 - Buy Me a Coffee: https://www.buymeacoffee.com/ghostintranslation
-
----
 
 ## License
 
