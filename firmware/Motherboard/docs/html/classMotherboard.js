@@ -1,0 +1,26 @@
+var classMotherboard =
+[
+    [ "pins", "structMotherboard_1_1pins.html", "structMotherboard_1_1pins" ],
+    [ "Audio", "classMotherboard.html#a44c90e86478480dc3b30560b9cc222ee", null ],
+    [ "AudioCallback", "classMotherboard.html#a7b0cd4dbce45be0ec8f01cdda11d1919", null ],
+    [ "Config", "classMotherboard.html#a4ccdc350965eac8bc08dfd3923a98965", null ],
+    [ "ConfigItem", "classMotherboard.html#a139d5d9ba6006f87b5166b56abc61232", null ],
+    [ "Inputs", "classMotherboard.html#ac2bb50a65f4a8c74f448ebd9c139063b", null ],
+    [ "LedAnimation", "classMotherboard.html#a1f809b2fcc98aae85d3471701182c269", null ],
+    [ "LedColor", "classMotherboard.html#a3c24e9b13c5249b17059d00cdc458f56", null ],
+    [ "LedColour", "classMotherboard.html#adcea2bdc159bfe6b69f3274c6e3eb6dc", null ],
+    [ "Leds", "classMotherboard.html#a0d2c1a79bfc936400ef882a2de76cab5", null ],
+    [ "Midi", "classMotherboard.html#a484618833d9fda7e71fe1bdd1eaf59a9", null ],
+    [ "enableFpuFlushToZero", "classMotherboard.html#ad5a16855628a8f70c2e9e50695dbeb43", null ],
+    [ "init", "classMotherboard.html#a25c5166137e0c616a4795e61eef82c9b", null ],
+    [ "update", "classMotherboard.html#a4104b6ca192f093844f21bc878e00768", null ],
+    [ "audio", "classMotherboard.html#a56278501ebb5a51d2bc7039ceaec11d2", null ],
+    [ "config", "classMotherboard.html#ab6dfbc47d8c01b34751345d9ad51df47", null ],
+    [ "inputs", "classMotherboard.html#a14db2d48c2392e81148468cf671416b9", null ],
+    [ "leds", "classMotherboard.html#aa0409936ffac0f89264df463d2c4cb36", null ],
+    [ "midi", "classMotherboard.html#ac5aa90f32beb921173ab329e8762f7c0", null ],
+    [ "VERSION", "classMotherboard.html#af7d855d4c3ad6ea3c1833c49e19a991d", null ],
+    [ "VERSION_MAJOR", "classMotherboard.html#adbb2d8be7c4273bd761eff1bfbb888bd", null ],
+    [ "VERSION_MINOR", "classMotherboard.html#a48766ad16f31e9934fbc1d33d6e4cd2b", null ],
+    [ "VERSION_PATCH", "classMotherboard.html#ae18a3a34ec8bea553e424ecac73edc3c", null ]
+];

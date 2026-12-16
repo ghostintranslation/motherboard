@@ -1,57 +1,72 @@
 # Motherboard
 
-The Motherboard is a Eurorack platform that provides an easy way to build modules abstracting low level details away from the developer.  
+**A reusable Eurorack hardware and firmware platform powered by the Raspberry Pi Pico 2 (RP2350).**
 
-## Features
+Motherboard separates generic processing circuitry and low-level firmware from the front-panel user interface, making it easy to build new Eurorack modules without reinventing power, I/O, audio, MIDI, or persistence for every design.
 
-* 15 analog inputs
-* 16 digital outputs
-* 2 audio outputs
-* Addressable LEDs
-* MIDI TRS type A in and out
-* 10 pin Eurorack either way power
-* Uses a Pico 2 (RP2350)
+---
 
-## The idea
+## The Idea
 
-Wether analog or digital, often modules are designed from scratch as one-offs creations. This means going through the same challenges and solving them in slightly different ways. It’s possible to do better and not reinvent the wheel every time. 
+Whether analog or digital, Eurorack modules are often designed from scratch as one-off creations—solving the same hardware and software challenges over and over in slightly different ways.
 
-By separating the functional circuitry from the user interface circuitry, a pattern will emerge and make it possible to reuse at least a few things. 
+By separating the **functional circuitry** from the **user interface circuitry**, reusable building blocks emerge:
 
-With analog it is more difficult to achieve as the circuit is very much dependent on the inputs and outputs, but it would still be possible to have a generic user interface connected to a specific functional circuit. 
+- **Hardware:** A single generic Motherboard handles power, audio, MIDI, multiplexing, and processing, connecting via standardized headers to any module-specific front panel (pots, jacks, buttons, and LEDs).
+- **Firmware:** Low-level hardware management is shared across all modules through the Motherboard SDK, leaving each module's firmware focused purely on its own behavior and DSP.
 
-With digital this gets interesting. The functional circuit can be completely generic and be reused for many modules, simply reading inputs and generating outputs, it doesn’t need to be designed around the final module. The low level code can be generic and reused too, while the high level code would be specific to each module.
+---
 
+## Hardware Features
 
-## Instructions
+- **MCU:** Raspberry Pi Pico 2 (RP2350)
+- **Inputs:** 15 multiplexed analog inputs (pots, CV, gates/triggers, or buttons) + 1 dedicated self-calibration channel
+- **Outputs:** 16 digital outputs on the expansion header
+- **Audio:** 2 Eurorack audio outputs (stereo I2S DAC)
+- **LEDs:** Addressable RGB LED output (WS2812B / NeoPixel chain)
+- **MIDI:** TRS Type A MIDI In and Out
+- **Power:** 10-pin Eurorack either-way (reverse-polarity safe) power header
 
-See the hardware's and firmware's instructions under their respective folder.
+---
 
-## Known issues
+## Repository Structure
 
+```text
+motherboard/
+├── firmware/
+│   └── Motherboard/                # Header-only Arduino SDK, examples, and API docs
+├── hardware/
+│   └── One_1-0-0_schematic.png     # Reference front-panel ("One") schematic & header pinout
+└── LICENSE                         # MIT License
+```
 
-## TODO
+---
 
-# About me
+## Documentation
 
-You can buy assembled modules on my website:
+- **Firmware SDK & Setup:** [`firmware/Motherboard/README.md`](firmware/Motherboard/README.md) — features, requirements, installation, quick start, and RP2350 pinout.
+- **Developer Guide:** [`firmware/Motherboard/Motherboard_Developer_Guide.md`](firmware/Motherboard/Motherboard_Developer_Guide.md) — system architecture, full API reference, Faust integration, and external audio library support (`pico-audio`, etc.).
+- **Examples:** [`StarterModule.ino`](firmware/Motherboard/examples/StarterModule/StarterModule.ino) and [`PicoAudioModule.ino`](firmware/Motherboard/examples/PicoAudioModule/PicoAudioModule.ino).
+- **Hardware Reference:** [`One_1-0-0_schematic.png`](hardware/One_1-0-0_schematic.png) — reference front panel showing the dual 25-pin board-to-board headers connecting a UI board to the Motherboard.
 
-https://www.ghostintranslation.com/
+---
 
-You can also find me on Bandcamp, Instagram, YouTube:
+## About
 
-https://ghostintranslation.bandcamp.com/
+Assembled modules and hardware are available on my website:
+- Website: https://www.ghostintranslation.com/
 
-https://www.instagram.com/ghostintranslation/
+Follow my music and hardware projects:
+- Bandcamp: https://ghostintranslation.bandcamp.com/
+- Instagram: https://www.instagram.com/ghostintranslation/
+- YouTube: https://www.youtube.com/ghostintranslation
 
-https://www.youtube.com/ghostintranslation
+Support my work:
+- Ko-fi: https://ko-fi.com/ghostintranslation
+- Buy Me a Coffee: https://www.buymeacoffee.com/ghostintranslation
 
-To support my work:
+---
 
-https://ko-fi.com/ghostintranslation
+## License
 
-https://www.buymeacoffee.com/ghostintranslation
-
-# License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
