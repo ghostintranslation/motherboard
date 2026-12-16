@@ -1,82 +1,72 @@
-![GitHub version](https://img.shields.io/github/v/release/ghostintranslation/motherboard.svg?include_prereleases)
+# Motherboard
 
-# MOTHERBOARD
+**A reusable Eurorack hardware and firmware platform powered by the Raspberry Pi Pico 2 (RP2350).**
 
-Motherboard is a Eurorack and general modular synthesizers platform built around Teensy 4.0 that provides an easy way to build modules from a high level. 
+Motherboard separates generic processing circuitry and low-level firmware from the front-panel user interface, making it easy to build new Eurorack modules without reinventing power, I/O, audio, MIDI, or persistence for every design.
 
-The hardware consists of one PCB that allows to build modules as small as 8HP while the firmware consists of a collection of classes compatible with Teensy's audio library.
+This is the third version, previous iterations can be found under the releases tab.
 
-<img src="./hardware/motherboard-1.WEBP" width="200px"/> <img src="./hardware/motherboard-2.WEBP" width="200px"/>
+## The Idea
 
-## Features
+Whether analog or digital, Eurorack modules are often designed from scratch as one-off creations—solving the same hardware and software challenges over and over in slightly different ways.
 
-* 16 analog inputs (12 bits, 5v, 44.1kHz)
-* 16 outputs (8bits Binary Code Modulation)
-* 2 audio channels over I2S or 8 channels over TDM
-* I2C to expand with analog outputs and more
-* MIDI in and out
-* Configurable via JSON over MIDI SysEx
-* 10 pin Eurorack either way power
-* Through hole and SMD for most footprints
-* Teensy 4.0
+By separating the **functional circuitry** from the **user interface circuitry**, reusable building blocks emerge:
 
-## The idea
+- **Hardware:** A single generic Motherboard handles power, audio, MIDI, multiplexing, and processing, connecting via standardized headers to any module-specific front panel (pots, jacks, buttons, and LEDs).
+- **Firmware:** Low-level hardware management is shared across all modules through the Motherboard SDK, leaving each module's firmware focused purely on its own behavior and DSP.
 
-Wether analog or digital, often modules are designed from scratch as one-offs creations. This means going through the same challenges and solving them in slightly different ways. It’s possible to do better and not reinvent the wheel every time. 
+---
 
-By separating the functional circuitry from the user interface circuitry, a pattern will emerge and make it possible to reuse at least a few things. 
+## Hardware Features
 
-With analog it is more difficult to achieve as the circuit is very much dependent on the inputs and outputs, but it would still be possible to have a generic user interface connected to a specific functional circuit. 
+- **MCU:** Raspberry Pi Pico 2 (RP2350)
+- **Inputs:** 15 multiplexed analog inputs (pots, CV, gates/triggers, or buttons) + 1 dedicated self-calibration channel
+- **Outputs:** 16 digital outputs on the expansion header
+- **Audio:** 2 Eurorack audio outputs (stereo I2S DAC)
+- **LEDs:** Addressable RGB LED output (WS2812B / NeoPixel chain)
+- **MIDI:** TRS Type A MIDI In and Out
+- **Power:** 10-pin Eurorack either-way (reverse-polarity safe) power header
 
-With digital this gets interesting. The functional circuit can be completely generic and be reused for many modules, simply reading inputs and generating outputs, it doesn’t need to be designed around the final module. The low level code can be generic and reused too, while the high level code would be specific to each module.
+---
 
+## Repository Structure
 
-## Instructions
+```text
+motherboard/
+├── firmware/
+│   └── Motherboard/                # Header-only Arduino SDK, examples, and API docs
+├── hardware/
+│   └── One_1-0-0_schematic.png     # Reference front-panel ("One") schematic & header pinout
+└── LICENSE                         # MIT License
+```
 
-See the hardware's and firmware's instructions under their respective folder.
+---
 
-## Known issues
+## Documentation
 
-- Actual inputs sampling frequency is reduced due to audible artifacts.
+- **Firmware SDK & Setup:** [`firmware/Motherboard/README.md`](firmware/Motherboard/README.md) — features, requirements, installation, quick start, and RP2350 pinout.
+- **Developer Guide:** [`firmware/Motherboard/Motherboard_Developer_Guide.md`](firmware/Motherboard/Motherboard_Developer_Guide.md) — system architecture, full API reference, Faust integration, and external audio library support (`pico-audio`, etc.).
+- **Examples:** [`StarterModule.ino`](firmware/Motherboard/examples/StarterModule/StarterModule.ino) and [`PicoAudioModule.ino`](firmware/Motherboard/examples/PicoAudioModule/PicoAudioModule.ino).
+- **Hardware Reference:** [`One_1-0-0_schematic.png`](hardware/One_1-0-0_schematic.png) — reference front panel showing the dual 25-pin board-to-board headers connecting a UI board to the Motherboard.
 
+---
 
-## TODO list
+## About
 
-- Web editor to edit settings and maybe visualize data
-- Use the CMSIS-DSP library to perform interpolation and filtering on the ADC readings?
-- Auto calibration, does that require a digital potentiometer such as the MCP4651?
-- Adding microSD card socket to store settings, MUC2 to move to pin 8?
-- Adding an inverter chip to produce -5v out of the +5v to keep the board reliant only on +5v power but add capability of processing negative signals.
-- Can Tx detect If MIDI or CLK type of signals
-- How to Teletype I2C compatibility
-- TDM input and output to send/receive 16 signals over one jack
-- Explore replacement of Teensy for direct integration to the board by STM32F7, Pi Pico, Linux chip, FPGA chip,...
+Assembled modules and hardware are available on my website:
+- Website: https://www.ghostintranslation.com/
 
+Follow my music and hardware projects:
+- Bandcamp: https://ghostintranslation.bandcamp.com/
+- Instagram: https://www.instagram.com/ghostintranslation/
+- YouTube: https://www.youtube.com/ghostintranslation
 
-# About me
+Support my work:
+- Ko-fi: https://ko-fi.com/ghostintranslation
+- Buy Me a Coffee: https://www.buymeacoffee.com/ghostintranslation
 
-You can buy PCBs on my website:
+---
 
-https://www.ghostintranslation.com/
+## License
 
-You can also find me on Bandcamp, Instagram, YouTube:
-
-https://ghostintranslation.bandcamp.com/
-
-https://www.instagram.com/ghostintranslation/
-
-https://www.youtube.com/ghostintranslation
-
-To support my work:
-
-https://ko-fi.com/ghostintranslation
-
-https://www.buymeacoffee.com/ghostintranslation
-
-https://liberapay.com/ghostintranslation
-
-https://github.com/sponsors/ghostintranslation
-
-# License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.

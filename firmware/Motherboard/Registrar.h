@@ -1,73 +1,59 @@
 #ifndef Registrar_h
 #define Registrar_h
 
-#include <iterator>
+#include <stdint.h>
+
+namespace mb {
 
 /**
- * This provides to any derived class a static array of pointers to all instantiated
- * objects of the class.
+ * @brief CRTP mixin that auto-registers every instance of T in a static array.
  *
- * This follows the CRTP pattern.
+ * Usage:
+ *   class MyThing : public Registrar<MyThing, 16> { ... };
  *
- * @see https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern
+ * On construction each instance registers itself.  Destruction is NOT handled
+ * (embedded targets typically never destroy objects; add a deregister() if needed).
+ *
+ * @tparam T    The concrete subclass (CRTP pattern).
+ * @tparam MAX  Maximum number of instances.  Excess instances are silently ignored.
  */
-template <typename T>
-class Registrar
-{
+template<typename T, uint8_t MAX = 16>
+class Registrar {
+protected:
+    Registrar() {
+        if (_s_count < MAX) {
+            _s_instances[_s_count++] = static_cast<T*>(this);
+        }
+    }
+
 public:
-    static void registerEntity(T *entity)
-    {
-        T **newArr = new T *[count + 1];
-        std::copy(entities, entities + std::min(count, count + 1), newArr);
-        delete[] entities;
-        entities = newArr;
+    // -------------------------------------------------------
+    // Static accessors
+    // -------------------------------------------------------
 
-        entities[count] = entity;
+    /** Returns a pointer to the flat instance array (length = count()). */
+    static T** getAll() { return _s_instances; }
 
-        count++;
+    /** Number of registered instances. */
+    static uint8_t count() { return _s_count; }
+
+    /** Returns instance at index i, or nullptr if out of range. */
+    static T* get(uint8_t i) {
+        return (i < _s_count) ? _s_instances[i] : nullptr;
     }
 
-    Registrar()
-    {
-        registerEntity((T *)this);
-    }
-
-    static T **getAll()
-    {
-        return entities;
-    }
-
-    static T *get(unsigned int index)
-    {
-        return entities[index];
-    }
-
-    static unsigned int getCount()
-    {
-        return count;
-    }
-
-    //  private: // TODO: HOW TO MAKE IT PRIVATE
-    static unsigned int count;
-    static T **entities;
+private:
+    static T*      _s_instances[MAX];
+    static uint8_t _s_count;
 };
 
-template <typename T>
-unsigned int Registrar<T>::count = 0;
+// Out-of-class static member definitions
+template<typename T, uint8_t MAX>
+T* Registrar<T, MAX>::_s_instances[MAX] = { nullptr };
 
-template <typename T>
-T **Registrar<T>::entities = new T *[0];
+template<typename T, uint8_t MAX>
+uint8_t Registrar<T, MAX>::_s_count = 0;
 
-// TODO: SEE HOW TO LIMIT THESE TEMPLATES TO REGISTRAR TYPE
-template <typename _Tp>
-_Tp *begin(_Tp *&t)
-{
-    return (&(*t)->entities[0]);
-}
+} // namespace mb
 
-template <typename _Tp>
-_Tp *end(_Tp *&t)
-{
-    return (&(*t)->entities[(*t)->count]);
-}
 #endif

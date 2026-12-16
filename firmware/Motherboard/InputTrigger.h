@@ -1,62 +1,55 @@
 #ifndef InputTrigger_h
 #define InputTrigger_h
 
-#include "Registrar.h"
 #include "Input.h"
 
-class InputTrigger : public Input, public Registrar<InputTrigger>
-{
-public:
-    InputTrigger(int8_t index);
-    void update(void);
-    int16_t *&updateBefore(int16_t *&blockData);
-    void setThreshold(int16_t threshold);
+namespace mb {
 
+class InputTrigger : public Input {
 private:
-    uint8_t index;
-    int16_t threshold = 0;
-    uint16_t triggerDuration = 256; // 256 samples at 44100Hz means 5.8ms
-    uint16_t triggerSamplesleft = 0;
-    int16_t previousSample = 0;
-};
+    uint16_t _onThreshold;
+    uint16_t _offThreshold;
+    bool _isCurrentlyOn;
+    volatile bool _latchedOn; // Added to catch pulses between loops
 
-inline InputTrigger::InputTrigger(int8_t index) : Input(index)
-{
-}
-
-inline void InputTrigger::update(void)
-{
-    Input::update();
-}
-
-inline int16_t *&InputTrigger::updateBefore(int16_t *&blockData)
-{
-
-    for (int i = 0; i < AUDIO_BLOCK_SAMPLES; i++)
-    {
-        if (blockData[i] > this->threshold && this->previousSample < this->threshold && this->triggerSamplesleft == 0)
-        {
-            this->triggerSamplesleft = this->triggerDuration;
-        }
-        this->previousSample = blockData[i];
-
-        if (this->triggerSamplesleft > 0)
-        {
-            this->triggerSamplesleft--;
-            blockData[i] = INT16_MAX;
-        }
-        else
-        {
-            blockData[i] = INT16_MIN;
-        }
+public:
+    InputTrigger(int channel, uint16_t onThresh = 50, uint16_t offThresh = 5) 
+        : Input(channel), _onThreshold(onThresh), _offThreshold(offThresh), _isCurrentlyOn(false), _latchedOn(false) {
+        smooth(0.0f);
     }
 
-    return blockData;
-}
+    Type getType() const override { return TYPE_TRIGGER; }
 
-inline void InputTrigger::setThreshold(int16_t threshold)
-{
-    this->threshold = threshold;
-}
+    uint16_t transformValue(uint16_t rawVal) override {
+        if (_isCurrentlyOn && rawVal < _offThreshold) {
+            _isCurrentlyOn = false;
+        } 
+        else if (!_isCurrentlyOn && rawVal > _onThreshold) {
+            _isCurrentlyOn = true;
+            _latchedOn = true; // Mark that a trigger happened
+        }
+
+        return _isCurrentlyOn ? 65535 : 0;
+    }
+
+    // New function: Returns true if a trigger happened since last check
+    bool getLatchedAndReset() {
+        if (_latchedOn) {
+            _latchedOn = false;
+            return true;
+        }
+        return false;
+    }
+
+    bool isOn() {
+        return getValue() > 0;
+    }
+
+    void setLatched(){
+      transformValue(UINT16_MAX);
+    }
+};
+
+} // namespace mb
 
 #endif
